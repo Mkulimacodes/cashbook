@@ -1,0 +1,12 @@
+{
+    "compilerOptions":{
+        "target": "esnext",
+        "module": "nodenext",
+        "moduleDetection":"force",
+        "noEmit": true,
+        "strict": true,
+        "erasableSyntaxOnly": true,
+        "types": ["node"]
+    },
+    "include": ["src"]
+}
