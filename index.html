@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Cash Book</title>
+<style>
+  body { font-family: Segoe UI, sans-serif; max-width: 22rem; margin: 2rem auto; }
+  h1 { color: #0a6b63; }
+  input, button { font-size: 1rem; width: 100%; padding: 8px; margin: 4px 0 12px; box-sizing: border-box; }
+  button { background: #0a6b63; color: white; border: 0; }
+</style>
+
+<h1>Cash Book</h1>
+<label>M-PESA sales (KES) <input id="mpesa" type="number" min="0"></label>
+<label>Cash sales (KES) <input id="cash" type="number" min="0"></label>
+<label>Expenses (KES) <input id="expense" type="number" min="0"></label>
+<button id="go">Calculate balance</button>
+<h2 id="result"></h2>
+
+<script>
+  function cents(id) {
+    const text = document.getElementById(id).value;
+    return Math.round(Number(text) * 100);
+  }
+
+  document.getElementById("go").onclick = function () {
+    const mpesa = cents("mpesa");
+    const cash = cents("cash");
+    const expense = cents("expense");
+    const result = document.getElementById("result");
+
+    if (mpesa < 0 || cash < 0 || expense < 0) {
+      result.textContent = "Amounts cannot be negative";
+      return;
+    }
+    const balance = mpesa + cash - expense;
+    result.textContent = "Balance: KES " + (balance / 100).toFixed(2);
+  };
+</script>
